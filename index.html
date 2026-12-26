@@ -1742,7 +1742,7 @@ function itemHTML(it){
  }
  return "";
 }
-function calcHTML(id){const c=CALCS[id];return `<div class="calc" data-calc="${id}"><header><b>${c.t}</b><span>${c.s}</span></header><div class="cbody">${c.f()}${window.DA?DA.btnHTML().replace("<button ",`<button data-da-calc="${id}" `):""}</div></div>`}
+function calcHTML(id){const c=CALCS[id];return `<div class="calc" data-calc="${id}"><header><b>${c.t}</b><span>${c.s}</span></header><div class="cbody">${c.f()}${window.DA?`<button type="button" class="da-quick" data-direct="yes" data-da-calc="${id}">Bu sonuç için PDF / Excel</button>`+DA.btnHTML().replace("<button ",`<button data-da-calc="${id}" `):""}</div></div>`}
 function bindCalcs(root){root.querySelectorAll(".calc").forEach(el=>{const id=el.dataset.calc,run=CALCS[id].run;const go=()=>{try{run()}catch(e){console.error(e)}};el.addEventListener("input",go);el.addEventListener("change",go);go()})}
 
 function navHTML(cur){
@@ -1917,12 +1917,16 @@ const h0=(location.hash||"").replace("#","");go(h0||"home",null,false);
 /* Dışa aktarma: PDF ve Excel (disaktar.js) */
 (()=>{if(!window.DA)return;
  DA.config({app:"Nakil Rehberi",file:"NakilRehberi",color:"#C7A6E8",fab:20,kind:"Nakil hesaplama raporu"});
+ for(const ev of ["input","change"])document.addEventListener(ev,e=>{
+   const id=e.target.closest(".calc")?.dataset.calc;if(id&&CALCS[id])DA.invalidate(CALCS[id].t);
+ });
  const PATS=[{sel:".big > div",l:".u",v:".v"},{sel:".kv > div",l:"small",v:"strong"}];
  document.addEventListener("click",e=>{const b=e.target.closest("[data-da-calc]");if(!b)return;
   const id=b.dataset.daCalc,c=CALCS[id],el=b.closest(".calc"),out=el.querySelector(".out"),o=DA.outputs(out,PATS);
   if(!o.results.length&&!o.notes.filter(n=>!/girin|seçin/i.test(n)).length){DA.toast("Önce gerekli alanları doldurun");return}
   const cl=document.createElement("div");cl.innerHTML=c.s;
-  DA.add({title:c.t,sub:DA.clean(cl.textContent),inputs:DA.inputs(el.querySelector(".cbody")),results:o.results,notes:o.notes});
+  const item={title:c.t,sub:DA.clean(cl.textContent),inputs:DA.inputs(el.querySelector(".cbody")),results:o.results,notes:o.notes};
+  if(b.dataset.direct)DA.open([item],"");else DA.add(item);
  });
 })();
 </script>
