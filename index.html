@@ -1024,16 +1024,20 @@ const MODS_RAW=[
  {h:"Tanımlar",src:"b14",items:[
   ["T",["Tanım","Kriter"],[
    ["Virüri","Duyarlı ama nonspesifik; viremiden 6–12 hafta önce. İdrar BKPyV-DNA >10 milyon kopya/ml ise plazma PCR bakılır"],
+   ["Muhtemel (probable) BKPyVAN","Plazma BKPyV-DNA >1.000 kopya/ml ve 2 haftadan uzun süreli"],
    ["Olası (presumptive) BKPyVAN","Plazma BKPyV-DNA ≥10.000 kopya/ml (≥4,0 log10)"],
    ["Kanıtlanmış BKPyVAN","Biyopside viral sitopatik değişiklik + SV40 large T antijen pozitifliği (medulla dahil en az 2 kor)"]
   ]],
-  ["N","İdrar decoy hücreleri düşük özgüllüklüdür; EM'de Haufen agregatları yüksek doğruluklu ancak rutin değildir. Tedavi yanıtı plazma PCR ile izlenir."]
+  ["N","İdrar decoy hücreleri düşük özgüllüklüdür; EM'de Haufen agregatları yüksek doğruluklu ancak rutin değildir. Tedavi yanıtı plazma PCR ile izlenir."],
+  ["N","Güncel ek (27.12.2026): \"Muhtemel BKPyVAN\" tanımı ve 1.000 kopya/ml eşiği TND 2026'dan değil, 2. Uluslararası BKPyV Uzlaşısı'ndan alınmıştır (Kotton CN ve ark. Transplantation 2024;108:1834–1866. PMID 38605438)."]
  ]},
  {h:"Tarama takvimi ve risk faktörleri",src:"b14",items:[
   ["T",["Dönem","Plazma BKPyV-DNA"],[["İlk 9 ay","Ayda bir"],["9–24. ay","3 ayda bir"],["2–5. yıl","Yılda bir"],["Ek","Greft disfonksiyonu, planlanan biyopsi ve rejeksiyon tedavisi (pulse/ATG) sonrası"]]],
   ["T",["Grup","Risk faktörü"],[["Alıcı","Erkek cinsiyet, ileri yaş"],["İmmünsüpresyon","İdame steroid, rejeksiyon tedavisi öyküsü"],["Nakil/greft","ABO uyumsuzluğu, HLA uyumsuzluğu, gecikmiş greft fonksiyonu, iskemi-reperfüzyon"],["Ürolojik","Üreteral stent"],["İmmünogenetik","Bazı HLA-C alelleri"],["Viral/donör","Viral polimorfizm, HCV pozitif donör"]],"Bölüm 14, Tablo 1"]
  ]},
  {h:"İmmünsüpresyonun azaltılması",src:"b14",items:[
+  ["L",["≥10.000 kopya/ml (tek ölçüm) veya biyopsi kanıtlı BKPyVAN: immünsüpresyon azaltılır.","1.000–10.000 kopya/ml: 2–3 hafta içinde test yinelenir; yük sürüyorsa immünsüpresyon azaltılır.","Azaltmadan önce ilaç doz ve düzeylerinin merkez hedefinde olduğu doğrulanır. Yüksek immünolojik risk veya eş zamanlı rejeksiyonda karar bireyselleştirilir."]],
+  ["N","Güncel ek (27.12.2026): Başlama ölçütleri 2024 uluslararası uzlaşısından alınmıştır (PMID 38605438); basamaklar TND 2026'ya aittir."],
   ["F",[
    ["Hazırlık","Plazma BKPyV-DNA düzeyi belirlenir; haftalık kreatinin ve 1–2 haftada bir plazma PCR."],
    ["1. basamak","Antimetabolit (MMF/MPS) dozu %50 azaltılır."],
@@ -1052,7 +1056,7 @@ const MODS_RAW=[
   ["L",["Azaltım sonrası %8–12'sinde akut rejeksiyon gelişir; de novo DSA riski artabilir.","Aktif viremide TCMR gelişirse 3 gün yüksek doz metilprednizolon; idame eski yüksek dozlara çıkarılmaz.","BKPyVAN ile greft kaybı sonrası retransplantasyon güvenle yapılabilir; öncesinde viremi tamamen temizlenmelidir.","Rejekte greftin veya natif böbreklerin rutin nefrektomisi için kanıt yetersizdir."]]
  ]},
  {h:"Eve götürülecek mesajlar",src:"b14",items:[
-  ["L",["İlk 9 ay aylık, 2. yıla kadar 3 ayda bir plazma BKPyV-DNA.","≥10.000 kopya/ml olası nefropatidir: önce MMF %50, sonra kes, sonra CNİ azalt.","Kinolon, leflunomid ve sidofovir rutin önerilmez.","4–6 haftada yanıt yoksa veya kreatinin ≥%25 artarsa biyopsi."]]
+  ["L",["İlk 9 ay aylık, 2. yıla kadar 3 ayda bir plazma BKPyV-DNA.","≥10.000 kopya/ml veya 2 haftadan uzun süren >1.000 kopya/ml: önce MMF %50, sonra kes, sonra CNİ azalt.","Kinolon, leflunomid ve sidofovir rutin önerilmez.","4–6 haftada yanıt yoksa veya kreatinin ≥%25 artarsa biyopsi."]]
  ]}
  ]},
 
@@ -1164,7 +1168,8 @@ const MODS_RAW=[
   ["L",["Ezetimib 10 mg/gün güvenli ve etkilidir.","PCSK9 inhibitörleri immünsüpresiflerle etkileşmez.","Fibratlar fonksiyonel kreatinin artışı yapabilir."]]
  ]},
  {h:"Antiagregan ve kardiyorenal ilaçlar",src:"b18",items:[
-  ["L",["Aspirin primer korunmada rutin önerilmez (≥60 yaşta yeni başlanmaz); sekonder korunmada 75–100 mg/gün kesin endikedir.","De novo kalp yetmezliği greft kaybı ve ölümü artırır; volüm ve KB optimizasyonu esastır.","SGLT2i: HbA1c ~%0,5 düşüş, ~2 kg kilo kaybı, proteinüri ve MACE azalması. Stabil greft (eGFR >20–25), nakil sonrası >1 yıl ve tekrarlayan genitoüriner enfeksiyon öyküsü olmayan diyabetik alıcıda yakın izlemle. Risk: genital mikotik enfeksiyon, İYE, hipovolemi, öglisemik ketoasidoz.","GLP-1 RA (semaglutid, dulaglutid, liraglutid, tirzepatid): glisemi, kilo ve proteinüride düzelme; immünsüpresif doz ayarı gerekmez. MMF'nin GİS yan etkileriyle örtüşebilir.","Finerenon: nakil alıcısında veri yok; CNİ zemininde ağır hiperkalemi riski nedeniyle rutin önerilmez."]]
+  ["L",["Aspirin primer korunmada rutin önerilmez (≥60 yaşta yeni başlanmaz); sekonder korunmada 75–100 mg/gün kesin endikedir.","De novo kalp yetmezliği greft kaybı ve ölümü artırır; volüm ve KB optimizasyonu esastır.","SGLT2i: HbA1c ~%0,5 düşüş, ~2 kg kilo kaybı, proteinüri ve MACE azalması. Stabil greft (eGFR >20–25), nakil sonrası >1 yıl ve tekrarlayan genitoüriner enfeksiyon öyküsü olmayan diyabetik alıcıda yakın izlemle. Risk: genital mikotik enfeksiyon, İYE, hipovolemi, öglisemik ketoasidoz.","GLP-1 RA (semaglutid, dulaglutid, liraglutid, tirzepatid): glisemi, kilo ve proteinüride düzelme; immünsüpresif doz ayarı gerekmez. MMF'nin GİS yan etkileriyle örtüşebilir.","Finerenon: nakil alıcısında randomize çalışma yok; yalnız küçük gözlemsel seriler var. CNİ zemininde ağır hiperkalemi riski nedeniyle rutin önerilmez."]],
+  ["N","Güncel ek (27.12.2026): Türkiye'den bir seride finerenon reçete edilen 39 alıcının 4'ünde (%10,2) ciddi hiperkalemi gelişmiş; analiz edilen 15 hastada proteinüri 6 ayda %40 azalmıştır (Kahvecioğlu S ve ark. J Clin Med 2025;14:8296. PMID 41375598). İkinci seri 13 hastalıktır; bir hastada ilaç hiperkalemi nedeniyle kesilmiştir (Secondulfo C ve ark. Int J Mol Sci 2026;27:4832. PMID 42278363)."]
  ]},
  {h:"Eve götürülecek mesajlar",src:"b18",items:[
   ["L",["KB hedefi <130/80; ilk seçenek amlodipin veya ARB.","Tüm alıcılara statin; simvastatin ve lovastatin CNİ ile kullanılmaz, siklosporinle rosuvastatin ≤5, atorvastatin ≤10 mg.","Stabil KAH'ta rutin revaskülarizasyon yok.","SGLT2i 1. yıldan sonra, eGFR >20–25 ve enfeksiyon öyküsü yoksa.","Aspirin yalnız sekonder korunmada."]]
@@ -1185,14 +1190,15 @@ const MODS_RAW=[
   ["L",["Tuz <2.400 mg/gün, doymuş yağ <%7, kilo verme, egzersiz.","Düşük riskli, stabil ve proteinürisiz olguda steroid erken azaltılır/kesilir. Takrolimustan siklosporine geçiş olguların %42'sinde düzelme sağlamıştır."]],
   ["T",["İlaç","Kullanım"],[
    ["İnsülin","AKŞ >200–250 mg/dl, semptomatik veya pulse steroide bağlı ağır hiperglisemide ilk tercih; 140–180 mg/dl'ye inince oral ajana geçilebilir"],
-   ["Metformin","Obezde önerilir; eGFR <50 ml/dk'da kullanılmaz; sınırda eGFR'de günde 2 × 500 mg üzeri önerilmez"],
+   ["Metformin","Obezde önerilir. eGFR ≥45: olağan doz (45–59'da hipoperfüzyon riski varsa azaltılır); 30–44: doz yarıya indirilir; <30: kullanılmaz"],
    ["DPP-4 inhibitörleri","Güvenli; linagliptin doz ayarı gerektirmez; pankreatit izlemi"],
    ["SGLT2 inhibitörleri","Stabil greftte (>1 yıl, eGFR >20–25) kardiyorenal yarar nedeniyle tercih"],
    ["GLP-1 RA","Kilo kaybı ve glisemide etkili"],
    ["Sülfonilüreler","Kısa etkili, karaciğerden elimine olanlar (gliklazid, glipizid); düşük dozla başlanıp 1–2 haftada bir titre edilir"],
    ["Meglitinidler","Düşük hipoglisemi riski; yaşlı ve fonksiyonu dalgalı hastada"],
    ["Pioglitazon","Sıvı retansiyonu ve KY riski nedeniyle tercih edilmez"]
-  ]]
+  ]],
+  ["N","Güncel ek (27.12.2026): Metformin sınırı KDIGO 2022 Diyabet-KBH kılavuzuna göre güncellenmiştir (uygulama noktası 4.1.1: eGFR ≥30 olan T2D'li nakil alıcısı; Kidney Int 2022;102(5S):S1–S127. PMID 36272764). TND 2026 daha temkinli bir sınır verir: eGFR <50'de kullanılmaz. Akut hastalık, kontrast veya cerrahide ara verilir."]
  ]},
  {h:"Hiperürisemi ve gut",src:"b19",items:[
   ["W","Azatioprin + allopurinol ölümcül pansitopeni ve kemik iliği aplazisine yol açar; kesinlikle kontrendikedir. Allopurinol gerekiyorsa önce azatioprin MMF/MPS'ye çevrilir. Febuksostat da azatioprinle birlikte verilmez."],
@@ -1202,7 +1208,7 @@ const MODS_RAW=[
   ["L",["Kilo alımı ilk yılda steroid ve iştah artışıyla hızlanır. Orlistat ve sibutramin immünsüpresif emilim ve düzeyini bozabilir; önerilmez.","Morbid obezitede seçilmiş olguda sleeve gastrektomi; malabsorptif bypass enterik hiperoksalüri ve greftte oksalat nefropatisi yapabilir.","Posttransplant eritrositoz: Hb >17 g/dl veya Hct >%51 (iyi çalışan greft, ODPKBH). Hedef Hb <17,5 g/dl; ilk basamak ACEi/ARB (örn. losartan). Hb >18,5 g/dl veya dirençli olguda flebotomi.","Hipomagnezemi: takrolimusun TRPM6 baskılaması; PTDM, tremor ve aritmiyi kolaylaştırır. Diyet, oral Mg oksit/sitrat; ağır olguda IV MgSO₄."]]
  ]},
  {h:"Eve götürülecek mesajlar",src:"b19",items:[
-  ["L",["PTDM tanısını stabil dönemde OGTT ile koy; ilk 3–6 ayda HbA1c'ye güvenme.","Pulse steroide bağlı ağır hiperglisemide insülin.","Metformin eGFR <50'de kullanılmaz.","Azatioprin + allopurinol/febuksostat asla.","Eritrositozda ACEi/ARB; Hb >18,5'te flebotomi."]]
+  ["L",["PTDM tanısını stabil dönemde OGTT ile koy; ilk 3–6 ayda HbA1c'ye güvenme.","Pulse steroide bağlı ağır hiperglisemide insülin.","Metformin eGFR 30–44'te yarı doz, <30'da kullanılmaz (KDIGO 2022).","Azatioprin + allopurinol/febuksostat asla.","Eritrositozda ACEi/ARB; Hb >18,5'te flebotomi."]]
  ]}
  ]},
 /* ---------------- KEMİK (B20) ---------------- */
@@ -1645,14 +1651,16 @@ const CALCS={
    const S={hi:["bad","Yüksek risk","6 ay valgansiklovir (veya 200 gün letermovir)"],mid:["warn","Orta risk","3 ay (ülkemizde 100 gün) valgansiklovir veya preemptif; mTORi rejiminde preemptif"],lo:["ok","Düşük risk","Rutin CMV profilaksisi yok; HSV/VZV için asiklovir/valasiklovir"]}[s];
    o.innerHTML=box(S[0],[S[1],S[2]])+(s!=="lo"?`<div class="kv"><div><small>Profilaksi dozu</small><strong>${T[0]}</strong></div><div><small>Tedavi dozu</small><strong>${T[1]}</strong></div></div>`:`<div class="kv"><div><small>Tedavi dozu (gerekirse)</small><strong>${T[1]}</strong></div></div>`)+`<p class="msg dim">Sabit düşük doz direnç riskini artırır. Lökopenide antiviral değil MMF/TMP-SMX azaltılır; MNS <500–1.000'de G-CSF. ATG, desensitizasyon veya dirençli rejeksiyon tedavisinde profilaksi 4–12 hafta yeniden başlanır.</p>`}},
 
- bkadim:{t:"BK viremisi: immünsüpresyon azaltma",s:"Bölüm 14",
-  f:()=>`<div class="fields">${inp("k2_v","Plazma BKPyV-DNA (kopya/ml)",15000)}${sel("k2_s","Mevcut basamak",[["0","Henüz azaltılmadı"],["1","MMF %50 azaltıldı (2–4 hafta)"],["2","MMF kesildi (2 hafta)"],["3","CNİ de azaltıldı"]],"0")}</div><div class="chks">${chk("k2_cr","Kreatinin ≥%25 arttı veya 4–6 haftada düzelme yok")}</div><div class="out" id="k2_out"></div>`,
+ bkadim:{t:"BK viremisi: immünsüpresyon azaltma",s:"Bölüm 14 + 2024 uzlaşısı",
+  f:()=>`<div class="fields">${inp("k2_v","Plazma BKPyV-DNA (kopya/ml)",15000)}${sel("k2_s","Mevcut basamak",[["0","Henüz azaltılmadı"],["1","MMF %50 azaltıldı (2–4 hafta)"],["2","MMF kesildi (2 hafta)"],["3","CNİ de azaltıldı"]],"0")}</div><div class="chks">${chk("k2_per","Yük 1.000 kopya/ml üzerinde 2 haftadan uzun sürüyor (yinelenen ölçüm)")}${chk("k2_bx","Biyopsi kanıtlı BKPyVAN")}${chk("k2_cr","Kreatinin ≥%25 arttı veya 4–6 haftada düzelme yok")}</div><div class="out" id="k2_out"></div>`,
   run:()=>{const v=num(V("k2_v")),s=+V("k2_s"),o=$("#k2_out");if(!(v>=0))return need(o,"Viral yükü girin.");
-   let h=v>=10000?box("bad",["Olası BKPyVAN","Plazma ≥10.000 kopya/ml"]):v>0?box("warn",["BK viremisi","<10.000 kopya/ml; yakın izlem"]):box("ok",["Negatif",""]);
+   const per=V("k2_per")&&v>1000,bx=V("k2_bx"),red=v>0&&(v>=10000||per||bx)||bx&&s===0;
+   let h=bx&&(v>0||s===0)?box("bad",["Kanıtlanmış BKPyVAN","İmmünsüpresyon azaltılır"]):v>=10000?box("bad",["Olası BKPyVAN","Plazma ≥10.000 kopya/ml"]):per?box("bad",["Muhtemel BKPyVAN","2 haftadan uzun süren &gt;1.000 kopya/ml"]):v>=1000?box("warn",["BK DNAemisi","1.000–10.000 kopya/ml; doğrulama gerekir"]):v>0?box("warn",["Düşük düzey BK DNAemisi","&lt;1.000 kopya/ml; izlem"]):box("ok",["Negatif",""]);
    const next=["Antimetabolit %50 azaltılır; haftalık kreatinin, 1–2 haftada bir PCR","Gerileme yoksa antimetabolit kesilir","Yanıt yoksa CNİ %25–50 azaltılır: takrolimus C0 4–6, siklosporin 60–100 ng/ml; prednizon 5–10 mg/gün","Azaltılmış düzey korunur; IVIG yalnız dirençli ve hipogamaglobulinemili olguda (300 mg/kg 3 haftada bir)"];
-   if(v>0)h+=`<div class="kv"><div><small>Sonraki adım</small><strong>${next[s]}</strong></div></div>`;
+   const step=red?next[s]:v>=1000?"2–3 hafta içinde plazma PCR yinelenir; yük sürüyorsa: "+next[s]:v>0?(s?"Azaltılmış dozla izlem; 2–4 haftada bir plazma PCR":"İmmünsüpresyon azaltılmaz; plazma PCR yinelenerek izlenir"):"";
+   if(step)h+=`<div class="kv"><div><small>Sonraki adım</small><strong>${step}</strong></div></div>`;
    if(V("k2_cr"))h+=box("bad",["Biyopsi","Rejeksiyonu dışlamak için allogreft biyopsisi."]);
-   o.innerHTML=h+`<p class="msg dim">Sonlandırma: en az 1 hafta arayla iki ardışık negatif plazma PCR. Azaltma sonrası %8–12'de rejeksiyon gelişir.</p>`}},
+   o.innerHTML=h+`<p class="msg dim">Sonlandırma: en az 1 hafta arayla iki ardışık negatif plazma PCR. Azaltma sonrası %8–12'de rejeksiyon gelişir. Eşikler: 2. Uluslararası BKPyV Uzlaşısı 2024 (PMID 38605438); basamaklar: TND 2026.</p>`}},
 
  statin:{t:"CNİ ile statin dozu",s:"Bölüm 18, Tablo 4",
   f:()=>`<div class="fields">${sel("st_c","CNİ",[["cs","Siklosporin"],["tac","Takrolimus"]],"tac")}${sel("st_s","Statin",[["pra","Pravastatin"],["flu","Fluvastatin"],["ros","Rosuvastatin"],["ato","Atorvastatin"],["sim","Simvastatin / lovastatin"],["pit","Pitavastatin"]],"ato")}</div><div class="out" id="st_out"></div>`,
@@ -1776,10 +1784,11 @@ function viewCalc(){
  return `<div><div class="eyebrow">Araçlar</div><h1>Hesaplayıcılar</h1><p class="lede">Örnek değerlerle açılır; kendi değerlerinizi girdikçe sonuç güncellenir.</p></div><div class="toc">${CALC_GROUPS.map((g,i)=>`<button data-sec="g${i}">${g[0]}</button>`).join("")}</div>${CALC_GROUPS.map((g,i)=>`<section class="sec" id="g${i}"><div class="sechead"><h2>${g[0]}</h2></div>${g[1].map(calcHTML).join("")}</section>`).join("")}`;
 }
 function viewSrc(){
- return `<div><div class="eyebrow">Bilgi</div><h1>Kaynak ve Yöntem</h1><p class="lede">Akademik içerik NotebookLM'deki “Transplantasyon Nefrolojisi Pratik Rehberi” defterindeki tek kaynaktan çıkarılmıştır.</p></div>
+ return `<div><div class="eyebrow">Bilgi</div><h1>Kaynak ve Yöntem</h1><p class="lede">Akademik içerik NotebookLM'deki “Transplantasyon Nefrolojisi Pratik Rehberi” defterindeki tek kaynaktan çıkarılmıştır; “Güncel ek” notuyla işaretlenen maddeler aşağıdaki yayınlara dayanır.</p></div>
  <div class="tbl" tabindex="0" role="region" aria-label="Tablo"><table><tbody>
  <tr><td>Hazırlayan</td><td>Prof. Dr. Ekrem KARA. Recep Tayyip Erdoğan Üniversitesi Tıp Fakültesi, İç Hastalıkları Anabilim Dalı, Nefroloji Bilim Dalı, Rize.</td></tr>
  <tr><td>Kaynak</td><td>Türk Nefroloji Derneği. Transplantasyon Nefrolojisi Pratik Uygulama Önerileri. Genişletilmiş 2. basım. Editör: Prof. Dr. Aydın Türkmen. İstanbul: TND; 2026. ISBN 978-625-6726-17-8.</td></tr>
+ <tr><td>Güncel ekler (27.12.2026)</td><td>BKPyV: Kotton CN ve ark. Transplantation. 2024;108(9):1834–1866. PMID 38605438. Metformin: KDIGO 2022 Diyabet-KBH. Kidney Int. 2022;102(5S):S1–S127. PMID 36272764. Finerenon: Kahvecioğlu S ve ark. J Clin Med. 2025;14(23):8296. PMID 41375598; Secondulfo C ve ark. Int J Mol Sci. 2026;27(11):4832. PMID 42278363.</td></tr>
  <tr><td>Kapsam</td><td>29 bölüm: mevzuat, alıcı ve verici değerlendirmesi, cerrahi, immünoloji, desensitizasyon, erken dönem sıvı ve immünsüpresyon, medikal ve cerrahi komplikasyonlar, TCMR, ABMR, Banff, enfeksiyonlar (profilaksi, CMV, BK, TB, mantar), KV, metabolik, kemik, hematoloji, malignite, gebelik, genetik hastalıklar, greft yetmezliği, poliklinik izlemi, beslenme, yapay zekâ.</td></tr>
  <tr><td>Bölüm standardı</td><td>Hiperkalemide %10 kalsiyum glukonat 30 ml; ağır semptomatik hiponatremide %3 NaCl 150 ml bolus; ideal vücut ağırlığı Devine formülü (RTEÜ Nefroloji).</td></tr>
  </tbody></table></div>
@@ -1831,7 +1840,7 @@ function applyTheme(t){if(t==="system")document.documentElement.removeAttribute(
 let theme="system";try{theme=localStorage.getItem("nakil-theme")||"system"}catch(e){}
 applyTheme(theme);
 $("#themeBtn").addEventListener("click",()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];applyTheme(theme);try{localStorage.setItem("nakil-theme",theme)}catch(e){}});
-RTEU.init({key:"nakil",version:"1.1",date:"11.11.2026",tools:".sidefoot",view:"#view",rem:true,press:".mod,.hit,.toc button",cards:".calc"});
+RTEU.init({key:"nakil",version:"1.2",date:"27.12.2026",tools:".sidefoot",view:"#view",rem:true,press:".mod,.hit,.toc button",cards:".calc"});
 /* Başlat */
 const h0=(location.hash||"").replace("#","");go(h0||"home",null,false);
 /* Çevrimdışı: GitHub Pages gibi bir sunucuda service worker kaydı; artifact çerçevesinde sessizce atlanır */
