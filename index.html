@@ -1574,13 +1574,9 @@ const CALCS={
   run:()=>{const u=num(V("s_u")),o=$("#s_out");if(!(u>=0))return need(o,"İdrar miktarını girin.");
    o.innerHTML=big([[`${fmt(u+50)}–${fmt(u+75)}`,"ml (bu saat verilecek)"]])+`<p class="msg dim">Önceki saatin idrarı + 50–75 ml. Dengeli kristaloid tercih edilir; poliüride sodyuma göre hipotonik sıvıya geçilir. Gecikmiş greft fonksiyonunda ve hipervolemide uygulanmaz.</p>`}},
 
- atg:{t:"ATG/ATLG dozu ve hematolojik ayar",s:"Bölüm 8 ve 21",
-  f:()=>`<div class="fields">${inp("a_w","Ağırlık (kg)",70)}${inp("a_d","Doz (mg/kg/gün)",2.5)}${inp("a_wbc","Lökosit (/mm³)",5200)}${inp("a_plt","Trombosit (/mm³)",160000)}${inp("a_cum","Bugüne kadar verilen toplam (mg)",0)}</div><div class="out" id="a_out"></div>`,
-  run:()=>{const w=num(V("a_w")),d=num(V("a_d")),wb=num(V("a_wbc")),pl=num(V("a_plt")),cu=num(V("a_cum"))||0,o=$("#a_out");
-   if(!(w>0&&d>0&&wb>0&&pl>0))return need(o,"Ağırlık, doz, lökosit ve trombosit girin.");
-   let f=1,st=["ok","Tam doz"];if(wb<2000||pl<50000){f=0;st=["bad","ATG kesilir"]}else if(wb<=3000||pl<=75000){f=.5;st=["warn","Doz %50 azaltılır"]}
-   const dose=w*d*f;
-   o.innerHTML=box(st[0],[st[1],""])+big([[fmt(dose),"mg (bugünkü doz)"],[fmt((cu+dose)/w,1),"mg/kg kümülatif"]])+`<p class="msg dim">Bölüm 21: lökosit 2.000–3.000 veya trombosit 50.000–75.000'de %50 azaltma; lökosit <2.000 veya trombosit <50.000'de kesme. Bölüm 8 (ATLG): trombosit <80.000 veya lökosit <3.000/µl'de %50 azaltma. İndüksiyonda kümülatif 4–7 mg/kg; rejeksiyon tedavisinde 5–10 mg/kg. ≥6 saatte infüzyon; premedikasyon metilprednizolon 40 mg, antihistaminik, parasetamol.</p>`}},
+ atg:{t:"ATG/ATLG ürün bilgisi",s:"Bölüm 8 ve 21 · ürün bilgisi",beklemede:true,
+  f:()=>`<p class="msg warn"><strong>Otomatik doz hesabı geçici olarak durduruldu.</strong> Bu kart doz önerisi veya doz raporu üretmez. Önceki uygulama çıktılarını doz kararı için kullanmayın.</p><p class="msg dim">Thymoglobuline (timosit kaynaklı) ve Grafalon (Jurkat hücresi kaynaklı) farklı preparatlardır. Doz ve hematolojik izlem kararlarında ortak eşik kullanmayın; uygulanan ürünün Kısa Ürün Bilgisi (KÜB) ve nakil merkezinin protokolünü esas alın.</p><p class="msg"><a href="https://www.sanofi.com/assets/countries/turkey/docs/products/prescription-products/T/thymoglobuline-kub.pdf" target="_blank" rel="noopener noreferrer">Sanofi Türkiye · Thymoglobuline KÜB</a> · <a href="https://titck.gov.tr/storage/Archive/2025/kubKtAttachments/OnaylKB_28_11_2025.pdf" target="_blank" rel="noopener noreferrer">TİTCK · Grafalon KÜB</a></p>`,
+  run:()=>{}},
 
  takro:{t:"Takrolimus dozu, hedef düzey ve etkileşim",s:"Bölüm 8 ve 26",
   f:()=>`<div class="fields">${inp("t_w","Ağırlık (kg)",70)}${sel("t_old","Yaş grubu",[["0","Erişkin"],["1","İleri yaş"]],"0")}${sel("t_f","Form",[["ir","Hızlı salınımlı (12 saatte bir)"],["er","Uzatılmış salınımlı (günde 1)"]],"ir")}${inp("t_m","Nakilden sonra geçen süre (ay)",2)}${inp("t_c","Ölçülen C0 (ng/ml, ops.)","")}${sel("t_i","Yeni eklenen ilaç",[["no","Yok"],["azol","Flukonazol/vorikonazol"],["mak","Klaritromisin/eritromisin"],["kkb","Diltiazem/verapamil"],["rif","Rifampisin/karbamazepin"],["nsa","NSAİİ/aminoglikozid"]],"no")}</div><div class="out" id="t_out"></div>`,
@@ -1748,7 +1744,7 @@ function itemHTML(it){
  }
  return "";
 }
-function calcHTML(id){const c=CALCS[id];return `<div class="calc" data-calc="${id}"><header><b>${c.t}</b><span>${c.s}</span></header><div class="cbody">${c.f()}${window.DA&&!c.beklemede?DA.btnHTML().replace("<button ",`<button data-da-calc="${id}" `):""}</div></div>`}
+function calcHTML(id){const c=CALCS[id];return `<div class="calc" data-calc="${id}"${id==="atg"?' data-rt="1"':""}><header><b>${c.t}</b><span>${c.s}</span></header><div class="cbody">${c.f()}${window.DA&&!c.beklemede?DA.btnHTML().replace("<button ",`<button data-da-calc="${id}" `):""}</div></div>`}
 function bindCalcs(root){root.querySelectorAll(".calc").forEach(el=>{const id=el.dataset.calc,run=CALCS[id].run;const go=()=>{try{run()}catch(e){console.error(e)}};el.addEventListener("input",go);el.addEventListener("change",go);go()})}
 
 function navHTML(cur){
@@ -1838,7 +1834,7 @@ function applyTheme(t){if(t==="system")document.documentElement.removeAttribute(
 let theme="system";try{theme=localStorage.getItem("nakil-theme")||"system"}catch(e){}
 applyTheme(theme);
 $("#themeBtn").addEventListener("click",()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%3];applyTheme(theme);try{localStorage.setItem("nakil-theme",theme)}catch(e){}});
-RTEU.init({key:"nakil",version:"1.2.2",date:"27.12.2026",tools:".sidefoot",view:"#view",rem:true,press:".mod,.hit,.toc button",cards:".calc"});
+RTEU.init({key:"nakil",version:"1.2.3",date:"28.12.2026",tools:".sidefoot",view:"#view",rem:true,press:".mod,.hit,.toc button",cards:".calc"});
 /* Başlat */
 const h0=(location.hash||"").replace("#","");go(h0||"home",null,false);
 /* Çevrimdışı: GitHub Pages gibi bir sunucuda service worker kaydı; artifact çerçevesinde sessizce atlanır */
@@ -1849,7 +1845,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.service
 <script>
 /* Dışa aktarma: PDF ve Excel (disaktar.js) */
 (()=>{if(!window.DA)return;
- DA.config({app:"Nakil Rehberi",file:"NakilRehberi",color:"#C7A6E8",fab:20,kind:"Nakil hesaplama raporu",allowItem:item=>item.calcId!=="vgc"&&item.title!==CALCS.vgc.t});
+ DA.config({app:"Nakil Rehberi",file:"NakilRehberi",color:"#C7A6E8",fab:20,kind:"Nakil hesaplama raporu",allowItem:item=>item.calcId!=="atg"&&item.title!=="ATG/ATLG dozu ve hematolojik ayar"&&item.title!==CALCS.atg.t&&item.calcId!=="vgc"&&item.title!==CALCS.vgc.t});
  const PATS=[{sel:".big > div",l:".u",v:".v"},{sel:".kv > div",l:"small",v:"strong"}];
  document.addEventListener("click",e=>{const b=e.target.closest("[data-da-calc]");if(!b)return;
   const id=b.dataset.daCalc,c=CALCS[id];if(!c||c.beklemede)return;const el=b.closest(".calc"),out=el.querySelector(".out"),o=DA.outputs(out,PATS);
